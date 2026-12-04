@@ -3,14 +3,23 @@ import { useEffect, useRef } from 'react'
 const loopDuration = 44000
 const fullTurn = 2 * Math.PI
 
+type MeshPoint = {
+  originX: number
+  originY: number
+  phase: number
+  strength: number
+  x: number
+  y: number
+}
+
 // A seeded layout keeps the same clusters when the canvas is redrawn.
-function sample(column, row, salt) {
+function sample(column: number, row: number, salt: number) {
   const value = Math.sin(column * 127.1 + row * 311.7 + salt * 74.7) * 43758.5453
   return value - Math.floor(value)
 }
 
-function createPoints(width, height, spacing) {
-  const points = []
+function createPoints(width: number, height: number, spacing: number) {
+  const points: MeshPoint[] = []
   const columns = Math.ceil(width / spacing)
   const rows = Math.ceil(height / spacing)
 
@@ -30,7 +39,14 @@ function createPoints(width, height, spacing) {
   return points
 }
 
-function drawMesh(context, width, height, points, spacing, phase) {
+function drawMesh(
+  context: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  points: MeshPoint[],
+  spacing: number,
+  phase: number,
+) {
   context.clearRect(0, 0, width, height)
 
   for (const point of points) {
@@ -68,24 +84,26 @@ function drawMesh(context, width, height, points, spacing, phase) {
 }
 
 export default function MeshBackground() {
-  const canvasRef = useRef(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
+    if (!canvasRef.current) return
     const canvas = canvasRef.current
     const context = canvas.getContext('2d')
     if (!context) return
+    const ctx = context
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let points = []
+    let points: MeshPoint[] = []
     let width = 0
     let height = 0
     let spacing = 0
     let elapsed = 0
-    let previousTime = null
-    let frame = null
+    let previousTime: number | null = null
+    let frame: number | null = null
 
     function paint() {
-      drawMesh(context, width, height, points, spacing, (elapsed / loopDuration) * fullTurn)
+      drawMesh(ctx, width, height, points, spacing, (elapsed / loopDuration) * fullTurn)
     }
 
     function resize() {
@@ -94,16 +112,16 @@ export default function MeshBackground() {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.round(width * ratio)
       canvas.height = Math.round(height * ratio)
-      context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0)
-      context.fillStyle = '#fff'
-      context.strokeStyle = '#fff'
-      context.lineWidth = .85
+      ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0)
+      ctx.fillStyle = '#fff'
+      ctx.strokeStyle = '#fff'
+      ctx.lineWidth = .85
       spacing = Math.max(width < 600 ? 94 : 106, Math.sqrt(width * height / 105))
       points = createPoints(width, height, spacing)
       paint()
     }
 
-    function animate(time) {
+    function animate(time: number) {
       if (previousTime !== null) elapsed = (elapsed + time - previousTime) % loopDuration
       previousTime = time
       paint()

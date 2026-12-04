@@ -6,7 +6,7 @@ import './Hero.css'
 const title = 'ALLEN'
 
 export default function Hero() {
-  const profileRef = useRef(null)
+  const profileRef = useRef<HTMLDialogElement>(null)
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-heading">
@@ -19,7 +19,7 @@ export default function Hero() {
           type="button"
           aria-haspopup="dialog"
           aria-controls="hero-profile-dialog"
-          onClick={() => profileRef.current.showModal()}
+          onClick={() => profileRef.current?.showModal()}
         >
           <span>View profile <span aria-hidden="true">↗</span></span>
         </button>

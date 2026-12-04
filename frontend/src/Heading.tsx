@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useSyncExternalStore, type HTMLAttributes, type ReactNode } from 'react'
 import TextEngine from 'spring-text-engine'
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
@@ -9,7 +9,7 @@ const wordBelow = { opacity: 0, y: 40 }
 const wordSettled = { opacity: 1, y: 0 }
 const spring = { tension: 210, friction: 26 }
 
-function subscribeToMotion(onChange) {
+function subscribeToMotion(onChange: () => void) {
   const media = window.matchMedia(reducedMotionQuery)
   media.addEventListener('change', onChange)
   return () => media.removeEventListener('change', onChange)
@@ -19,7 +19,13 @@ function getReducedMotion() {
   return window.matchMedia(reducedMotionQuery).matches
 }
 
-export default function Heading({ tag, from = 'right', children, ...props }) {
+type HeadingProps = HTMLAttributes<HTMLElement> & {
+  tag: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+  from?: 'left' | 'right' | 'bottom'
+  children: ReactNode
+}
+
+export default function Heading({ tag, from = 'right', children, ...props }: HeadingProps) {
   const reducedMotion = useSyncExternalStore(subscribeToMotion, getReducedMotion, () => true)
   const start = from === 'left' ? fromLeft : fromRight
   const animation = from === 'bottom' ? {

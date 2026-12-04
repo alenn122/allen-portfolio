@@ -31,8 +31,8 @@ const mobileNavQuery = '(max-width: 680px)'
 function SiteHeader() {
   const [floating, setFloating] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const headerRef = useRef(null)
-  const toggleRef = useRef(null)
+  const headerRef = useRef<HTMLElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     function updateFloating() {
@@ -53,15 +53,15 @@ function SiteHeader() {
       if (!mobile.matches) setMenuOpen(false)
     }
 
-    function closeOutside(event) {
-      if (!headerRef.current.contains(event.target)) setMenuOpen(false)
+    function closeOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMenuOpen(false)
     }
 
-    function closeOnEscape(event) {
+    function closeOnEscape(event: KeyboardEvent) {
       if (event.key !== 'Escape') return
       event.preventDefault()
       setMenuOpen(false)
-      toggleRef.current.focus()
+      toggleRef.current?.focus()
     }
 
     mobile.addEventListener('change', closeOnDesktop)
@@ -153,6 +153,7 @@ function BackToTop() {
 
   useEffect(() => {
     const hero = document.getElementById('home')
+    if (!hero) return
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0)
     })
@@ -162,7 +163,7 @@ function BackToTop() {
   }, [])
 
   function scrollToTop() {
-    document.querySelector('.site-brand')?.focus({ preventScroll: true })
+    document.querySelector<HTMLAnchorElement>('.site-brand')?.focus({ preventScroll: true })
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
@@ -177,7 +178,13 @@ function BackToTop() {
   )
 }
 
-function SectionHeading({ label, lines, from }) {
+type SectionHeadingProps = {
+  label: string
+  lines: string[]
+  from?: 'left' | 'right'
+}
+
+function SectionHeading({ label, lines, from }: SectionHeadingProps) {
   return (
     <div className="section-heading">
       <p className="eyebrow">{label}</p>

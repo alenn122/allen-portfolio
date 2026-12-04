@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
 import Heading from './Heading'
 import './Skills.css'
 
@@ -36,7 +36,7 @@ const count = skillGroups.length
 const midpoint = Math.floor(count / 2)
 const rotationDelay = 6500
 
-function SkillIcon({ path }) {
+function SkillIcon({ path }: { path: string }) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={path} />
@@ -50,14 +50,15 @@ export default function Skills() {
   const [paused, setPaused] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [keyboardFocused, setKeyboardFocused] = useState(false)
-  const carouselRef = useRef(null)
-  const activeCard = useRef(null)
+  const carouselRef = useRef<HTMLDivElement>(null)
+  const activeCard = useRef<HTMLDivElement>(null)
   const moveFocus = useRef(false)
-  const swipeStart = useRef(null)
+  const swipeStart = useRef<{ id: number; x: number; y: number } | null>(null)
   const didSwipe = useRef(false)
   const autoplaying = canAnimate && !paused && !hovered && !keyboardFocused
 
   useEffect(() => {
+    if (!carouselRef.current) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let visible = false
 
@@ -95,27 +96,27 @@ export default function Skills() {
     activeCard.current?.focus({ preventScroll: true })
   }, [activeIndex])
 
-  function select(index, focusCard = false) {
+  function select(index: number, focusCard = false) {
     moveFocus.current = focusCard
     setActiveIndex((index + count) % count)
   }
 
-  function handleKeyDown(event) {
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
     const direction = event.key === 'ArrowRight' ? 1 : -1
-    select(activeIndex + direction, Boolean(event.target.closest('.skill-deck')))
+    select(activeIndex + direction, event.target instanceof Element && Boolean(event.target.closest('.skill-deck')))
   }
 
-  function startSwipe(event) {
+  function startSwipe(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary) return
     didSwipe.current = false
     if (event.pointerType === 'mouse') return
     swipeStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
   }
 
-  function endSwipe(event) {
+  function endSwipe(event: PointerEvent<HTMLDivElement>) {
     const start = swipeStart.current
     if (start?.id !== event.pointerId) return
     swipeStart.current = null
@@ -126,7 +127,7 @@ export default function Skills() {
     select(activeIndex + (dx < 0 ? 1 : -1))
   }
 
-  function preventSwipeClick(event) {
+  function preventSwipeClick(event: MouseEvent<HTMLDivElement>) {
     if (!didSwipe.current || event.detail === 0) return
     didSwipe.current = false
     event.preventDefault()

@@ -6,7 +6,18 @@ import bantayPreview from './assets/bantay_sulong.jpg'
 import expensePreview from './assets/expense_tracker.jpg'
 import './ProjectsGallery.css'
 
-const projects = [
+type Project = {
+  id: string
+  title: string
+  label?: string
+  description: string
+  stack: string[]
+  image: { src: string; alt: string; width: number; height: number }
+  demoUrl?: string
+  githubUrl?: string
+}
+
+const projects: Project[] = [
   {
     id: 'adaptive-learning-environment',
     title: 'Adaptive Learning Environment (Capstone)',
@@ -49,24 +60,24 @@ const orbitDuration = 15000
 const fullTurn = 2 * Math.PI
 
 export default function ProjectsGallery() {
-  const stageRef = useRef(null)
-  const dialogRef = useRef(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const elapsed = useRef(0)
   const [paused, setPaused] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [keyboardFocus, setKeyboardFocus] = useState(false)
-  const [selected, setSelected] = useState(null)
+  const [selected, setSelected] = useState<Project | null>(null)
   const canOrbit = projects.length > 1
   const stopped = paused || hovered || keyboardFocus || Boolean(selected)
 
   useEffect(() => {
-    if (!canOrbit) return
+    if (!canOrbit || !stageRef.current) return
 
     const stage = stageRef.current
-    const cards = [...stage.querySelectorAll('.orbit-card')]
+    const cards = stage.querySelectorAll<HTMLButtonElement>('.orbit-card')
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = null
-    let lastTime = null
+    let frame: number | null = null
+    let lastTime: number | null = null
     let visible = false
 
     function paintOrbit() {
@@ -75,12 +86,12 @@ export default function ProjectsGallery() {
         const angle = phase + index * (fullTurn / cards.length)
         const depth = (1 + Math.cos(angle)) / 2
         card.style.setProperty('--orbit-x', `${Math.sin(angle) * 70}%`)
-        card.style.setProperty('--orbit-depth', depth)
-        card.style.setProperty('--orbit-layer', 1 + Math.round(depth * 100))
+        card.style.setProperty('--orbit-depth', String(depth))
+        card.style.setProperty('--orbit-layer', String(1 + Math.round(depth * 100)))
       })
     }
 
-    function tick(time) {
+    function tick(time: number) {
       if (lastTime !== null) elapsed.current = (elapsed.current + time - lastTime) % orbitDuration
       lastTime = time
       paintOrbit()
@@ -121,7 +132,7 @@ export default function ProjectsGallery() {
 
   useEffect(() => {
     const dialog = dialogRef.current
-    if (selected && !dialog.open) dialog.showModal()
+    if (selected && dialog && !dialog.open) dialog.showModal()
   }, [selected])
 
   return (
@@ -175,7 +186,7 @@ export default function ProjectsGallery() {
                 <p className="eyebrow">Project preview</p>
                 <Heading tag="h3" id="project-dialog-title">{selected.title}</Heading>
               </div>
-              <button className="orbit-control" type="button" onClick={() => dialogRef.current.close()}>
+              <button className="orbit-control" type="button" onClick={() => dialogRef.current?.close()}>
                 Close
               </button>
             </div>

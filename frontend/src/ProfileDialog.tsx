@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { useState, type RefObject } from 'react'
 import Dialog from './Dialog'
 import Heading from './Heading'
 import { cvUrl, profileImageUrl } from './profile'
 
-export default function ProfileDialog({ dialogRef }) {
+export default function ProfileDialog({ dialogRef }: { dialogRef: RefObject<HTMLDialogElement | null> }) {
   const [photoFailed, setPhotoFailed] = useState(false)
 
   function close() {
-    dialogRef.current.close()
+    dialogRef.current?.close()
   }
 
   return (

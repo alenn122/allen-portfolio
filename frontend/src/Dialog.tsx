@@ -1,4 +1,6 @@
-function closeFromBackdrop(event) {
+import type { ComponentPropsWithRef, MouseEvent } from 'react'
+
+function closeFromBackdrop(event: MouseEvent<HTMLDialogElement>) {
   const dialog = event.currentTarget
   if (event.target !== dialog) return
 
@@ -8,6 +10,8 @@ function closeFromBackdrop(event) {
   }
 }
 
-export default function Dialog({ className, ...props }) {
+type DialogProps = Omit<ComponentPropsWithRef<'dialog'>, 'onClick'> & { className: string }
+
+export default function Dialog({ className, ...props }: DialogProps) {
   return <dialog {...props} className={`site-dialog ${className}`} onClick={closeFromBackdrop} />
 }
