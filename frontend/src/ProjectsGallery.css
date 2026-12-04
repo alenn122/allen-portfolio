@@ -1,0 +1,221 @@
+.projects-gallery {
+  min-width: 0;
+  padding: clamp(14px, 2.6vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--surface-radius);
+  background: var(--surface);
+}
+
+.gallery-header,
+.project-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gallery-header {
+  min-height: 36px;
+  margin-bottom: 12px;
+}
+
+.gallery-header .eyebrow,
+.project-dialog-header .eyebrow {
+  margin-bottom: 0;
+}
+
+.orbit-control {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  background: #ffffff08;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.orbit-control:hover {
+  border-color: #ffffff69;
+  background: #ffffff15;
+}
+
+.orbit-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #ffffff12;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at 50% 95%, #1c1c1c, #080808 75%);
+}
+
+.orbit-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #ffffff3b;
+  border-radius: 10px;
+  overflow: hidden;
+  color: #f3f3f3;
+  background: #121212;
+  text-align: left;
+  cursor: pointer;
+}
+
+.orbit-card:only-child {
+  width: min(100%, 24rem);
+  justify-self: center;
+}
+
+.orbit-preview {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #111;
+}
+
+.orbit-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.orbit-preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#050505b3, #050505);
+  opacity: calc(.62 - .25 * var(--orbit-depth, 1));
+  pointer-events: none;
+}
+
+.orbit-card:is(:hover, :focus-visible) .orbit-preview::after {
+  opacity: .18;
+}
+
+.orbit-caption {
+  display: block;
+  padding: 6px 10px;
+  overflow: hidden;
+  font-size: .83rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orbit-stage.is-orbit {
+  --orbit-height: 76px;
+  position: relative;
+  display: block;
+  min-height: clamp(190px, 24vw, 310px);
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.is-orbit .orbit-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: var(--orbit-layer);
+  width: 43%;
+  opacity: calc(.49 + .51 * var(--orbit-depth));
+  transform:
+    translate3d(calc(-50% + var(--orbit-x)), calc(-50% + (var(--orbit-depth) - .5) * var(--orbit-height)), 0)
+    scale(calc(.72 + .28 * var(--orbit-depth)));
+  box-shadow: 0 8px 25px #0009;
+}
+
+.orbit-card:hover,
+.orbit-card:focus-visible {
+  border-color: #d8d8d8;
+}
+
+.is-orbit .orbit-card:focus-visible {
+  z-index: 200;
+  opacity: 1;
+}
+
+.gallery-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.project-dialog {
+  width: min(44rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(16px, 3.3vw, 28px);
+  border: 1px solid #ffffff38;
+  border-radius: var(--surface-radius);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: inherit;
+  background: #111;
+}
+
+.project-dialog-header h3 {
+  margin-top: 4px;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 400;
+}
+
+.project-dialog-preview {
+  margin: 16px 0;
+}
+
+.project-dialog-preview img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(55dvh, 32rem);
+  margin-inline: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.project-dialog-description {
+  color: var(--muted);
+}
+
+.project-stack,
+.project-dialog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-stack li {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .84rem;
+}
+
+.project-dialog-links a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 680px) {
+  .orbit-stage.is-orbit {
+    --orbit-height: 58px;
+  }
+
+  .is-orbit .orbit-card {
+    width: 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-header .orbit-control {
+    display: none;
+  }
+}

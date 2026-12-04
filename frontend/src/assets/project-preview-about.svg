@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <path fill="#1a1a1a" d="M0 0h960v600H0z"/>
+  <rect x="45" y="45" width="870" height="510" rx="24" fill="#0b0b0b" stroke="#4a4a4a" stroke-width="2"/>
+  <path d="M45 103h870" stroke="#323232" stroke-width="2"/>
+  <circle cx="78" cy="74" r="5" fill="#ccc"/>
+  <circle cx="96" cy="74" r="5" fill="#777"/>
+  <circle cx="114" cy="74" r="5" fill="#444"/>
+  <text x="101" y="194" fill="#aaa" font-family="Arial, sans-serif" font-size="20" letter-spacing="5">01 / ABOUT</text>
+  <text x="97" y="267" fill="#f5f5f5" font-family="Arial, sans-serif" font-size="63">A little</text>
+  <text x="97" y="334" fill="#f5f5f5" font-family="Arial, sans-serif" font-size="63">about me</text>
+  <g fill="#595959">
+    <rect x="529" y="188" width="317" height="12" rx="6"/>
+    <rect x="529" y="213" width="256" height="12" rx="6"/>
+    <rect x="529" y="238" width="286" height="12" rx="6"/>
+  </g>
+  <g fill="#171717" stroke="#444" stroke-width="2">
+    <rect x="529" y="282" width="148" height="107" rx="16"/>
+    <rect x="696" y="282" width="150" height="107" rx="16"/>
+  </g>
+  <path d="M552 311h61m-61 28h87m80-28h55m-55 28h89" stroke="#777" stroke-width="5" stroke-linecap="round"/>
+  <text x="480" y="507" text-anchor="middle" fill="#aaa" font-family="Arial, sans-serif" font-size="21" letter-spacing="6">ABOUT MOCKUP</text>
+</svg>

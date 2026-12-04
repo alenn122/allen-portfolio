@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#202020"/>
+      <stop offset="1" stop-color="#090909"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#surface)" d="M0 0h960v600H0z"/>
+  <rect x="45" y="45" width="870" height="510" rx="24" fill="#0b0b0b" stroke="#464646" stroke-width="2"/>
+  <path d="M45 103h870" stroke="#323232" stroke-width="2"/>
+  <circle cx="78" cy="74" r="5" fill="#ccc"/>
+  <circle cx="96" cy="74" r="5" fill="#777"/>
+  <circle cx="114" cy="74" r="5" fill="#444"/>
+  <g stroke="#393939" stroke-width="2">
+    <path d="m45 348 126-91 111 72 54-162 121 68 93-132 107 170 137-114 121 63"/>
+    <path d="m45 423 90 48 147-142 136 112 102-88 137-80 48 175 104-53 106 71M171 257l-36 214m201-304 82 274m39-206 63 118m137-80 152 122m-15-236 15 236"/>
+  </g>
+  <g fill="#8c8c8c">
+    <circle cx="171" cy="257" r="4"/><circle cx="282" cy="329" r="4"/><circle cx="336" cy="167" r="4"/>
+    <circle cx="418" cy="441" r="4"/><circle cx="520" cy="353" r="4"/><circle cx="657" cy="273" r="4"/>
+    <circle cx="794" cy="159" r="4"/><circle cx="809" cy="395" r="4"/>
+  </g>
+  <rect x="205" y="249" width="550" height="150" rx="18" fill="#0b0b0b" fill-opacity=".86"/>
+  <text x="490" y="347" text-anchor="middle" fill="#eee" font-family="Arial, sans-serif" font-size="74" font-weight="300" letter-spacing="24">ALLEN</text>
+  <text x="480" y="507" text-anchor="middle" fill="#aaa" font-family="Arial, sans-serif" font-size="21" letter-spacing="6">HOME MOCKUP</text>
+</svg>
